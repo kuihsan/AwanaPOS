@@ -1,0 +1,166 @@
+﻿AWANA SEAFOOD — MASTER MENU CATALOG (POS DATABASE),,,,,,,
+Complete Standardized Item Master List (162 Menu Items across 20 Categories)  |  Update prices or availability here to reflect across the Ordering System,,,,,,,
+,,,,,,,
+Item Code,Menu Category,Item Name (POS),Department / Group,Unit Price (RM),Pricing Type,Availability,Description / Included Variants
+NG-01,Nasi Goreng,Nasi Goreng Special,Nasi Goreng,RM 9.00,Fixed,Available,Signature house special fried rice
+NG-02,Nasi Goreng,Nasi Goreng Awana,Nasi Goreng,RM 8.00,Fixed,Available,Awana specialty fried rice
+NG-03,Nasi Goreng,Nasi Goreng Biasa,Nasi Goreng,RM 5.00,Fixed,Available,Classic fried rice
+NG-04,Nasi Goreng,Nasi Goreng Cina,Nasi Goreng,RM 6.00,Fixed,Available,Chinese-style fried rice
+NG-05,Nasi Goreng,Nasi Goreng Kampung,Nasi Goreng,RM 6.00,Fixed,Available,Village-style anchovy & kangkung fried rice
+NG-06,Nasi Goreng,Nasi Goreng Ikan Masin,Nasi Goreng,RM 6.00,Fixed,Available,Salted fish fried rice
+NG-07,Nasi Goreng,Nasi Goreng Kerabu,Nasi Goreng,RM 6.00,Fixed,Available,Herb & spice salad fried rice
+NG-08,Nasi Goreng,Nasi Goreng Ayam,Nasi Goreng,RM 7.00,Fixed,Available,Chicken fried rice
+NG-09,Nasi Goreng,Nasi Goreng Sotong,Nasi Goreng,RM 7.00,Fixed,Available,Squid fried rice
+NG-10,Nasi Goreng,Nasi Goreng Udang,Nasi Goreng,RM 7.00,Fixed,Available,Prawn fried rice
+NG-11,Nasi Goreng,Nasi Goreng Thai,Nasi Goreng,RM 8.00,Fixed,Available,Thai-style fried rice
+NG-12,Nasi Goreng,Nasi Goreng Paprik,Nasi Goreng,RM 8.00,Fixed,Available,Fried rice with spicy Thai paprik
+NG-13,Nasi Goreng,Nasi Goreng Daging Merah,Nasi Goreng,RM 8.00,Fixed,Available,Fried rice with red-sauce beef
+NG-14,Nasi Goreng,Nasi Goreng Puyuh,Nasi Goreng,RM 9.00,Fixed,Available,Fried rice with quail
+NG-15,Nasi Goreng,Nasi Goreng U.S.A,Nasi Goreng,RM 9.00,Fixed,Available,"Fried rice with Udang, Sotong & Ayam"
+NG-16,Nasi Goreng,Nasi Goreng Ladna,Nasi Goreng,RM 7.00,Fixed,Available,Fried rice in thick white egg gravy
+NG-17,Nasi Goreng,Nasi Goreng Pattaya,Nasi Goreng,RM 7.00,Fixed,Available,Omelette-wrapped fried rice
+NG-18,Nasi Goreng,Nasi Goreng Cendawan,Nasi Goreng,RM 8.00,Fixed,Available,Mushroom fried rice
+NG-19,Nasi Goreng,Nasi Goreng Ayam Kunyit,Nasi Goreng,RM 8.00,Fixed,Available,Fried rice with turmeric fried chicken
+NG-20,Nasi Goreng,Nasi Goreng Daging Kunyit,Nasi Goreng,RM 8.00,Fixed,Available,Fried rice with turmeric fried beef
+NG-21,Nasi Goreng,Nasi Goreng Tomyam,Nasi Goreng,RM 6.00,Fixed,Available,Tomyam-flavored fried rice
+MBK-01,Mee/Bihun/Kuetiau,Mee/Bihun/Kuetiau Goreng,Noodles,RM 5.00,Fixed,Available,"Specify Mee, Bihun, or Kuetiau in Notes"
+MBK-02,Mee/Bihun/Kuetiau,Mee/Bihun/Kuetiau Hailam,Noodles,RM 7.00,Fixed,Available,"Specify Mee, Bihun, or Kuetiau in Notes"
+MBK-03,Mee/Bihun/Kuetiau,Mee/Bihun/Kuetiau Ladna,Noodles,RM 7.00,Fixed,Available,"Specify Mee, Bihun, or Kuetiau in Notes"
+MBK-04,Mee/Bihun/Kuetiau,Mee/Bihun/Kuetiau Sup,Noodles,RM 7.00,Fixed,Available,"Specify Mee, Bihun, or Kuetiau in Notes"
+MBK-05,Mee/Bihun/Kuetiau,Mee/Bihun/Kuetiau Bandung,Noodles,RM 7.50,Fixed,Available,"Specify Mee, Bihun, or Kuetiau in Notes"
+MBK-06,Mee/Bihun/Kuetiau,Mee/Bihun/Kuetiau Tomyam,Noodles,RM 7.00,Fixed,Available,"Specify Mee, Bihun, or Kuetiau in Notes"
+MBK-07,Mee/Bihun/Kuetiau,Mee/Bihun/Kuetiau Kung Fu,Noodles,RM 8.00,Fixed,Available,"Specify Mee, Bihun, or Kuetiau in Notes"
+MBK-08,Mee/Bihun/Kuetiau,Mee/Bihun/Kuetiau Hong Kong,Noodles,RM 8.00,Fixed,Available,"Specify Mee, Bihun, or Kuetiau in Notes"
+MBK-09,Mee/Bihun/Kuetiau,Mee/Bihun/Kuetiau Kuah,Noodles,RM 7.00,Fixed,Available,"Specify Mee, Bihun, or Kuetiau in Notes"
+AY-01,Ayam,Ayam Padprik,Main Dishes,RM 6.00,Fixed,Available,Chicken cooked in Thai paprik sauce
+AY-02,Ayam,Ayam Merah,Main Dishes,RM 6.00,Fixed,Available,Chicken in spicy red tomato-chili sauce
+AY-03,Ayam,Ayam Pedas,Main Dishes,RM 6.00,Fixed,Available,Spicy stir-fried chicken
+AY-04,Ayam,Ayam G. Kunyit,Main Dishes,RM 6.00,Fixed,Available,Turmeric fried chicken
+AY-05,Ayam,Ayam Halia,Main Dishes,RM 6.00,Fixed,Available,Ginger stir-fried chicken
+AY-06,Ayam,Ayam B. Paper,Main Dishes,RM 7.00,Fixed,Available,Black pepper chicken
+AY-07,Ayam,Ayam Tiga Rasa,Main Dishes,RM 7.00,Fixed,Available,"Three-flavor (sweet, sour, spicy) chicken"
+AY-08,Ayam,Ayam Kerabu,Main Dishes,RM 6.00,Fixed,Available,Thai-style chicken salad
+DG-01,Daging,Daging Padprik,Main Dishes,RM 7.00,Fixed,Available,Beef cooked in Thai paprik sauce
+DG-02,Daging,Daging Merah,Main Dishes,RM 7.00,Fixed,Available,Beef in spicy red sauce
+DG-03,Daging,Daging Pedas,Main Dishes,RM 7.00,Fixed,Available,Spicy stir-fried beef
+DG-04,Daging,Daging G. Kunyit,Main Dishes,RM 7.00,Fixed,Available,Turmeric fried beef
+DG-05,Daging,Daging Halia,Main Dishes,RM 7.00,Fixed,Available,Ginger stir-fried beef
+DG-06,Daging,Daging B. Paper,Main Dishes,RM 8.00,Fixed,Available,Black pepper beef
+DG-07,Daging,Daging Tiga Rasa,Main Dishes,RM 8.00,Fixed,Available,Three-flavor beef
+DG-08,Daging,Daging Kerabu,Main Dishes,RM 7.00,Fixed,Available,Thai-style beef salad
+UD-01,Udang,Udang G. Kunyit,Seafood Dishes,RM 7.00,Fixed,Available,Turmeric fried prawns
+UD-02,Udang,Udang G. Tepung,Seafood Dishes,RM 7.00,Fixed,Available,Crispy batter-fried prawns
+UD-03,Udang,Udang Pedas,Seafood Dishes,RM 7.00,Fixed,Available,Spicy stir-fried prawns
+UD-04,Udang,Udang B. Paper,Seafood Dishes,RM 8.00,Fixed,Available,Black pepper prawns
+UD-05,Udang,Udang Halia,Seafood Dishes,RM 7.00,Fixed,Available,Ginger stir-fried prawns
+UD-06,Udang,Udang Petai,Seafood Dishes,RM 8.00,Fixed,Available,Prawns stir-fried with stink beans (petai)
+UD-07,Udang,Udang Merah,Seafood Dishes,RM 7.00,Fixed,Available,Prawns in spicy red sauce
+UD-08,Udang,Udang Kerabu,Seafood Dishes,RM 7.00,Fixed,Available,Thai-style prawn salad
+ST-01,Sotong,Sotong G. Kunyit,Seafood Dishes,RM 7.00,Fixed,Available,Turmeric fried squid
+ST-02,Sotong,Sotong G. Tepung,Seafood Dishes,RM 7.00,Fixed,Available,Crispy batter-fried squid
+ST-03,Sotong,Sotong Pedas,Seafood Dishes,RM 7.00,Fixed,Available,Spicy stir-fried squid
+ST-04,Sotong,Sotong B. Paper,Seafood Dishes,RM 8.00,Fixed,Available,Black pepper squid
+ST-05,Sotong,Sotong Halia,Seafood Dishes,RM 7.00,Fixed,Available,Ginger stir-fried squid
+ST-06,Sotong,Sotong Petai,Seafood Dishes,RM 8.00,Fixed,Available,Squid stir-fried with stink beans (petai)
+ST-07,Sotong,Sotong Merah,Seafood Dishes,RM 7.00,Fixed,Available,Squid in spicy red sauce
+ST-08,Sotong,Sotong Kerabu,Seafood Dishes,RM 7.00,Fixed,Available,Thai-style squid salad
+PY-01,Puyuh,Puyuh Petai,Main Dishes,RM 8.00,Fixed,Available,Quail stir-fried with petai
+PY-02,Puyuh,Puyuh Pedas,Main Dishes,RM 8.00,Fixed,Available,Spicy stir-fried quail
+PY-03,Puyuh,Puyuh Sup,Main Dishes,RM 8.00,Fixed,Available,Quail soup
+PY-04,Puyuh,Puyuh B. Paper,Main Dishes,RM 9.00,Fixed,Available,Black pepper quail
+TL-01,Telur,Telur Bistik,Side Dishes,RM 7.00,Fixed,Available,Omelette topped with minced meat/veggie gravy
+TL-02,Telur,Telur Bungkus,Side Dishes,RM 6.00,Fixed,Available,Stuffed wrapped omelette
+TL-03,Telur,Telur Dadar,Side Dishes,RM 2.00,Fixed,Available,Malaysian-style fried omelette
+TL-04,Telur,Telur Mata,Side Dishes,RM 1.00,Fixed,Available,Sunny-side up fried egg
+TY-01,Tomyam,Tomyam Seafood,Soup & Tomyam,RM 8.00,Fixed,Available,Thai spicy & sour seafood soup
+TY-02,Tomyam,Tomyam Campur,Soup & Tomyam,RM 7.00,Fixed,Available,Mixed meat & seafood tomyam
+TY-03,Tomyam,Tomyam Ayam,Soup & Tomyam,RM 6.00,Fixed,Available,Chicken tomyam
+TY-04,Tomyam,Tomyam Daging,Soup & Tomyam,RM 7.00,Fixed,Available,Beef tomyam
+TY-05,Tomyam,Tomyam Udang/Sotong,Soup & Tomyam,RM 7.00,Fixed,Available,Prawn/Squid tomyam
+TY-06,Tomyam,Tomyam Ekor,Soup & Tomyam,RM 18.00,Fixed,Available,Oxtail tomyam
+SP-01,Sup,Sup Ekor,Soup & Tomyam,RM 16.00,Fixed,Available,Spiced oxtail soup
+SP-02,Sup,Sup Ayam,Soup & Tomyam,RM 6.00,Fixed,Available,Chicken soup
+SP-03,Sup,Sup Daging,Soup & Tomyam,RM 7.00,Fixed,Available,Beef soup
+SP-04,Sup,Sup Puyuh,Soup & Tomyam,RM 8.00,Fixed,Available,Quail soup
+SP-05,Sup,Sup Campur,Soup & Tomyam,RM 7.00,Fixed,Available,Mixed meat soup
+SP-06,Sup,Sup Sayur,Soup & Tomyam,RM 6.00,Fixed,Available,Mixed vegetable soup
+SP-07,Sup,Sup Tulang,Soup & Tomyam,RM 14.00,Fixed,Available,Beef bone marrow soup
+SP-08,Sup,Sup Urat Keting,Soup & Tomyam,RM 16.00,Fixed,Available,Beef tendon soup
+SP-09,Sup,Sup Kaki Ayam,Soup & Tomyam,RM 6.00,Fixed,Available,Chicken feet soup
+BL-01,Belut,Belut Sup,Main Dishes,RM 10.00,Fixed,Available,Freshwater eel soup
+BL-02,Belut,Belut Kerabu,Main Dishes,RM 10.00,Fixed,Available,Thai-style eel salad
+BL-03,Belut,Belut Goreng,Main Dishes,RM 10.00,Fixed,Available,Fried freshwater eel
+PR-01,Perut,Perut Sup,Main Dishes,RM 7.00,Fixed,Available,Beef tripe soup
+PR-02,Perut,Perut Kerabu,Main Dishes,RM 7.00,Fixed,Available,Thai-style beef tripe salad
+PR-03,Perut,Perut Goreng,Main Dishes,RM 7.00,Fixed,Available,Stir-fried beef tripe
+SY-01,Sayur,Kailan Ikan Masin,Vegetables,RM 6.00,Fixed,Available,Chinese kale stir-fried with salted fish
+SY-02,Sayur,Kankong Belacan,Vegetables,RM 6.00,Fixed,Available,Water spinach with shrimp paste chili
+SY-03,Sayur,Sayur Campur,Vegetables,RM 6.00,Fixed,Available,Stir-fried mixed vegetables
+SY-04,Sayur,Sayur Cendawan,Vegetables,RM 6.00,Fixed,Available,Stir-fried mushrooms
+NB-01,Nasi Bubur,Nasi Bubur Ayam,Porridge,RM 6.00,Fixed,Available,Chicken rice porridge
+NB-02,Nasi Bubur,Nasi Bubur Daging,Porridge,RM 6.00,Fixed,Available,Beef rice porridge
+NB-03,Nasi Bubur,Nasi Bubur Seafood,Porridge,RM 8.00,Fixed,Available,Seafood rice porridge
+NB-04,Nasi Bubur,Nasi Bubur Special,Porridge,RM 9.00,Fixed,Available,Special mixed rice porridge
+MR-01,Makanan Ringan,Fun Fries,Snacks,RM 6.00,Fixed,Available,French fries
+MR-02,Makanan Ringan,Wedges,Snacks,RM 7.00,Fixed,Available,Potato wedges
+MR-03,Makanan Ringan,Nugget,Snacks,RM 7.00,Fixed,Available,Chicken nuggets
+MR-04,Makanan Ringan,Keropok Lekor,Snacks,RM 6.00,Fixed,Available,Traditional Terengganu fish crackers
+MR-05,Makanan Ringan,Keropok Keping,Snacks,RM 5.00,Fixed,Available,Crispy sliced fish crackers
+MR-06,Makanan Ringan,Sotong Kankong,Snacks,RM 8.00,Fixed,Available,Cuttlefish & water spinach in sweet peanut sauce
+MR-07,Makanan Ringan,Yong Tou Foo,Snacks,RM 8.00,Fixed,Available,Assorted stuffed tofu & fish balls
+SZ-01,Sizzling Plate,Sizzling YeMee,Sizzling,RM 8.00,Fixed,Available,Sizzling hotplate yee mee
+SZ-02,Sizzling Plate,Sizzling Seafood,Sizzling,RM 15.00,Fixed,Available,Sizzling mixed seafood hotplate
+SZ-03,Sizzling Plate,Sizzling Udang,Sizzling,RM 12.00,Fixed,Available,Sizzling prawn hotplate
+SZ-04,Sizzling Plate,Sizzling Sotong,Sizzling,RM 12.00,Fixed,Available,Sizzling squid hotplate
+SZ-05,Sizzling Plate,Sizzling Ayam,Sizzling,RM 10.00,Fixed,Available,Sizzling chicken hotplate
+SZ-06,Sizzling Plate,Sizzling Daging,Sizzling,RM 10.00,Fixed,Available,Sizzling beef hotplate
+SZ-07,Sizzling Plate,Sizzling Lala,Sizzling,RM 10.00,Fixed,Available,Sizzling clams hotplate
+MS-01,Menu Special,Nasi Goreng Udang Galah,Specialties,RM 15.00,Fixed,Available,Fried rice with giant freshwater prawn
+MS-02,Menu Special,Nasi Goreng Udang Lipan,Specialties,RM 13.00,Fixed,Available,Fried rice with mantis prawn
+MS-03,Menu Special,Sotong XL Goreng Tepung,Specialties,RM 30.00,Fixed,Available,XL whole crispy batter-fried squid
+MS-04,Menu Special,Kembong Lemak Celup Tepung,Specialties,RM 20.00,Fixed,Available,Crispy batter-fried mackerel
+MS-05,Menu Special,Kerabu Meggi Siam,Specialties,RM 7.00,Fixed,Available,Thai-style instant noodle salad
+MS-06,Menu Special,Nasi Goreng Puyuh Bertelur,Specialties,RM 12.00,Fixed,Available,Fried rice with quail & egg
+MS-07,Menu Special,Char Kuew Teow Special,Specialties,RM 8.00,Fixed,Available,Special wok-fried flat rice noodles
+SF-01,Seafood (Market Price),Siakap (Cooking Style per Order),Live/Fresh Seafood,RM 0.00,Market / Custom,Available,"Styles: Stim Halia/Limau/Lemon, 3 Rasa, Masam Manis, Pedas, Kicap, Halia, Paprik, Goreng"
+SF-02,Seafood (Market Price),Bawal Mas (Cooking Style per Order),Live/Fresh Seafood,RM 0.00,Market / Custom,Available,"Styles: Stim Halia/Limau/Lemon, 3 Rasa, Masam Manis, Pedas, Kicap, Halia, Paprik, Goreng"
+SF-03,Seafood (Market Price),Kembong (Cooking Style per Order),Live/Fresh Seafood,RM 0.00,Market / Custom,Available,"Styles: Stim Halia/Limau/Lemon, 3 Rasa, Masam Manis, Pedas, Kicap, Halia, Paprik, Goreng"
+SF-04,Seafood (Market Price),Lala (Cooking Style per Order),Live/Fresh Seafood,RM 0.00,Market / Custom,Available,"Styles: Stim Halia/Limau/Lemon, 3 Rasa, Masam Manis, Pedas, Kicap, Halia, Paprik, Goreng"
+SF-05,Seafood (Market Price),Kepah (Cooking Style per Order),Live/Fresh Seafood,RM 0.00,Market / Custom,Available,"Styles: Stim Halia/Limau/Lemon, 3 Rasa, Masam Manis, Pedas, Kicap, Halia, Paprik, Goreng"
+SF-06,Seafood (Market Price),Ketam (Cooking Style per Order),Live/Fresh Seafood,RM 0.00,Market / Custom,Available,"Styles: Stim Halia/Limau/Lemon, 3 Rasa, Masam Manis, Pedas, Kicap, Halia, Paprik, Goreng"
+SET-A,Menu Set,Set A (Untuk 2 Orang),Combo Sets,RM 0.00,Set / Custom,Available,"Includes: Siakap, Kailan/Kangkong, Tomyam/Sup Campur, Telur Dadar, Nasi Puteh, Minuman 1 Jug"
+SET-B,Menu Set,Set B (Untuk 4 Orang),Combo Sets,RM 0.00,Set / Custom,Available,"Includes: Siakap, Kailan/Kangkong, Tomyam/Sup Campur, Telur Dadar, Nasi Puteh, Minuman 1 Jug"
+SET-C,Menu Set,Set C (Untuk 6 Orang),Combo Sets,RM 0.00,Set / Custom,Available,"Includes: Siakap, Kailan/Kangkong, Tomyam/Sup Campur, Sizzling Seafood Berapi, Telur Dadar, Nasi Puteh, Minuman 1 Jug"
+MN-01,Minuman Panas/Sejuk,Teh O,Beverages,RM 1.00,Fixed,Available,Specify Panas or Sejuk in Notes
+MN-02,Minuman Panas/Sejuk,Teh O Limau,Beverages,RM 1.70,Fixed,Available,Specify Panas or Sejuk in Notes
+MN-03,Minuman Panas/Sejuk,Teh,Beverages,RM 1.80,Fixed,Available,Specify Panas or Sejuk in Notes
+MN-04,Minuman Panas/Sejuk,Milo O,Beverages,RM 2.70,Fixed,Available,Specify Panas or Sejuk in Notes
+MN-05,Minuman Panas/Sejuk,Kopi O,Beverages,RM 1.00,Fixed,Available,Specify Panas or Sejuk in Notes
+MN-06,Minuman Panas/Sejuk,Kopi,Beverages,RM 1.80,Fixed,Available,Specify Panas or Sejuk in Notes
+MN-07,Minuman Panas/Sejuk,Nescafe O,Beverages,RM 2.70,Fixed,Available,Specify Panas or Sejuk in Notes
+MN-08,Minuman Panas/Sejuk,Nescafe,Beverages,RM 2.80,Fixed,Available,Specify Panas or Sejuk in Notes
+MN-09,Minuman Panas/Sejuk,Sirap,Beverages,RM 1.00,Fixed,Available,Rose syrup drink
+MN-10,Minuman Panas/Sejuk,Sirap Limau,Beverages,RM 2.00,Fixed,Available,Rose syrup with lime
+MN-11,Minuman Panas/Sejuk,Neslo,Beverages,RM 3.50,Fixed,Available,Nescafe + Milo
+MN-12,Minuman Panas/Sejuk,Sunquick,Beverages,RM 2.00,Fixed,Available,Orange cordial drink
+MN-13,Minuman Panas/Sejuk,Bandung,Beverages,RM 2.00,Fixed,Available,Rose milk drink
+MN-14,Minuman Panas/Sejuk,Asam,Beverages,RM 1.70,Fixed,Available,Preserved plum / tamarind drink
+MN-15,Minuman Panas/Sejuk,Susu,Beverages,RM 1.80,Fixed,Available,Sweetened milk drink
+MN-16,Minuman Panas/Sejuk,Horlick,Beverages,RM 2.80,Fixed,Available,Malted milk drink
+MN-17,Minuman Panas/Sejuk,Limau,Beverages,RM 1.70,Fixed,Available,Lime drink
+MN-18,Minuman Panas/Sejuk,Halia O,Beverages,RM 1.70,Fixed,Available,Ginger drink without milk
+MN-19,Minuman Panas/Sejuk,Halia,Beverages,RM 2.00,Fixed,Available,Ginger milk drink
+MN-20,Minuman Panas/Sejuk,Teh Halia,Beverages,RM 2.50,Fixed,Available,Ginger milk tea
+MN-21,Minuman Panas/Sejuk,Apcel,Beverages,RM 3.00,Fixed,Available,Apcel herbal/apricot coffee
+MN-22,Minuman Panas/Sejuk,Radix,Beverages,RM 3.00,Fixed,Available,Radix herbal coffee
+MN-23,Minuman Panas/Sejuk,Tea Hijau,Beverages,RM 3.50,Fixed,Available,Thai green tea
+JS-01,Jus,Jus Oren,Fresh Juices,RM 4.00,Fixed,Available,Fresh orange juice
+JS-02,Jus,Jus Epal,Fresh Juices,RM 4.00,Fixed,Available,Fresh apple juice
+JS-03,Jus,Jus Anggur,Fresh Juices,RM 2.80,Fixed,Available,Grape juice
+JS-04,Jus,Jus Nenas,Fresh Juices,RM 4.00,Fixed,Available,Fresh pineapple juice
+JS-05,Jus,Jus Timun,Fresh Juices,RM 3.00,Fixed,Available,Fresh cucumber juice
+JS-06,Jus,Jus Carrot,Fresh Juices,RM 4.00,Fixed,Available,Fresh carrot juice
+JS-07,Jus,Jus Tomato,Fresh Juices,RM 3.00,Fixed,Available,Fresh tomato juice
+JS-08,Jus,Jus Laici,Fresh Juices,RM 4.00,Fixed,Available,Lychee juice
+JS-09,Jus,Jus Lemon,Fresh Juices,RM 3.00,Fixed,Available,Fresh lemon juice
+JS-10,Jus,Jus Carrot Susu,Fresh Juices,RM 4.50,Fixed,Available,Fresh carrot juice with milk
