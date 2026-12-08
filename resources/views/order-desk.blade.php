@@ -35,10 +35,13 @@
             <h1>Take an order</h1>
             <p class="muted">Choose from the menu, customize, and send it through.</p>
           </div>
-          <button class="button button-quiet" id="history-button" type="button">
-            <span class="history-icon" aria-hidden="true">↺</span> Order history
-            <span class="history-count" id="history-count">0</span>
-          </button>
+          <div>
+            <a class="button button-quiet" href="{{ route('table.qr') }}">Table QR codes</a>
+            <button class="button button-quiet" id="history-button" type="button">
+              <span class="history-icon" aria-hidden="true">↺</span> Order history
+              <span class="history-count" id="history-count">0</span>
+            </button>
+          </div>
         </div>
 
         <div class="workspace">

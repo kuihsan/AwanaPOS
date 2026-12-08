@@ -163,7 +163,7 @@ function renderHistory() {
         <p>${escapeHtml(new Date(order.createdAt).toLocaleString())}</p>
       </div>
       <div>
-        <p>${escapeHtml(order.orderType)} · ${escapeHtml(order.customerName || "Walk-in customer")}</p>
+        <p>${escapeHtml(order.orderType)}${order.tableNumber ? ` · Table ${escapeHtml(order.tableNumber)}` : ""} · ${escapeHtml(order.customerName || "Walk-in customer")}</p>
         <p>${order.items.reduce((sum, item) => sum + item.quantity, 0)} items</p>
       </div>
       <div>
@@ -294,6 +294,7 @@ function showReceipt(order) {
       <div class="receipt-meta"><span>Order</span><strong>${escapeHtml(order.orderNo)}</strong></div>
       <div class="receipt-meta"><span>Date</span><span>${escapeHtml(created.toLocaleString())}</span></div>
       <div class="receipt-meta"><span>Type</span><span>${escapeHtml(order.orderType)}</span></div>
+      ${order.tableNumber ? `<div class="receipt-meta"><span>Table</span><span>${escapeHtml(order.tableNumber)}</span></div>` : ""}
       <div class="receipt-meta"><span>Customer</span><span>${escapeHtml(order.customerName || "Walk-in customer")}</span></div>
       ${order.customerPhone ? `<div class="receipt-meta"><span>Contact</span><span>${escapeHtml(order.customerPhone)}</span></div>` : ""}
       <hr class="receipt-separator">

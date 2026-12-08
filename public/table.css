@@ -1,0 +1,24 @@
+.customer-page, .table-qr-page { max-width: 1000px; }
+.customer-registration { max-width: 430px; margin: 30px auto; padding: 25px; border: 1px solid var(--line); border-radius: 9px; background: white; }
+.customer-registration form { display: grid; gap: 16px; }
+.customer-registration .field-label, .customer-menu .field-label { font-size: 13px; }
+.customer-registration input, .customer-menu input { font-size: 16px; }
+.customer-registration .notice { position: static; }
+.customer-menu { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 12px; margin: 20px 0; }
+.customer-menu .menu-card { gap: 10px; }
+.customer-menu h2 { margin: 3px 0; font-size: 15px; }
+.customer-menu .field-label { margin-top: 5px; }
+.customer-checkout { position: sticky; bottom: 0; display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 16px; border: 1px solid var(--line); background: white; }
+.qr-controls { margin-bottom: 25px; }
+.qr-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 15px; }
+.qr-card { padding: 20px; border: 1px solid var(--line); border-radius: 8px; background: white; text-align: center; break-inside: avoid; }
+.qr-card h2 { margin: 10px 0 0; }
+.qr-card p { margin: 5px 0; }
+.qr-card small { overflow-wrap: anywhere; }
+@media print {
+  body * { visibility: visible !important; }
+  .qr-controls { display: none; }
+  .table-qr-page { width: 100%; max-width: none; padding: 0; }
+  .qr-grid { grid-template-columns: repeat(2, 1fr); gap: 5mm; }
+  .qr-card { border: 1px solid #ccc; }
+}

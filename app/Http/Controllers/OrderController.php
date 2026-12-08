@@ -39,6 +39,11 @@ class OrderController extends Controller
             'items.*.notes' => ['nullable', 'string', 'max:1000'],
         ]);
 
+        return $this->save($data, $catalog);
+    }
+
+    public function save(array $data, MenuCatalog $catalog): JsonResponse
+    {
         $requestHash = hash('sha256', json_encode($data, JSON_THROW_ON_ERROR));
         $existing = Order::where('request_id', $data['requestId'])->first();
         if ($existing) {
@@ -87,6 +92,7 @@ class OrderController extends Controller
                 'orderType' => $data['orderType'],
                 'customerName' => $data['customerName'] ?? '',
                 'customerPhone' => $data['customerPhone'] ?? '',
+                ...isset($data['tableNumber']) ? ['tableNumber' => $data['tableNumber']] : [],
                 'items' => $items,
                 'subtotal' => $subtotalCents / 100,
                 'discountPercent' => (float) $data['discountPercent'],
