@@ -4,9 +4,10 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#17251f">
+  <meta name="csrf-token" content="{{ csrf_token() }}">
   <title>Awana Seafood | Order Desk</title>
-  <link rel="stylesheet" href="styles.css">
-  <script src="app.js" defer></script>
+  <link rel="stylesheet" href="{{ asset('styles.css') }}">
+  <script src="{{ asset('app.js') }}" defer></script>
 </head>
 <body>
   <div class="app-shell">
@@ -139,7 +140,7 @@
           <div>
             <p class="eyebrow">ORDER DESK</p>
             <h1>Order history</h1>
-            <p class="muted">Orders completed on this device.</p>
+            <p class="muted">Orders saved on this server.</p>
           </div>
           <button class="button button-quiet" id="new-order-button" type="button">← Back to menu</button>
         </div>

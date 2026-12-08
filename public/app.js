@@ -1,6 +1,4 @@
-const MENU_FILE = "Awana_Seafood_Menu_Ordering_System.csv";
-const STORAGE_KEY = "awana-seafood-orders-v1";
-const DRAFT_KEY = "awana-seafood-draft-v1";
+const DRAFT_KEY = "awana-seafood-laravel-draft-v1";
 const CUSTOM_TYPES = new Set(["Market / Custom", "Set / Custom"]);
 
 const state = {
@@ -10,7 +8,8 @@ const state = {
   orders: [],
   editingId: null,
   activeItem: null,
-  orderNo: "",
+  requestId: "",
+  submitting: false,
   noticeTimer: null
 };
 
@@ -21,72 +20,6 @@ const cleanNumber = (value) => {
   return Number.isFinite(parsed) && parsed >= 0 ? parsed : 0;
 };
 
-function parseCsv(text) {
-  const rows = [];
-  let row = [];
-  let field = "";
-  let quoted = false;
-  for (let index = 0; index < text.length; index += 1) {
-    const character = text[index];
-    if (quoted) {
-      if (character === '"' && text[index + 1] === '"') {
-        field += '"';
-        index += 1;
-      } else if (character === '"') {
-        quoted = false;
-      } else {
-        field += character;
-      }
-    } else if (character === '"') {
-      quoted = true;
-    } else if (character === ",") {
-      row.push(field);
-      field = "";
-    } else if (character === "\n") {
-      row.push(field.replace(/\r$/, ""));
-      rows.push(row);
-      row = [];
-      field = "";
-    } else {
-      field += character;
-    }
-  }
-  if (field.length || row.length) {
-    row.push(field.replace(/\r$/, ""));
-    rows.push(row);
-  }
-  return rows;
-}
-
-function parseMenu(csv) {
-  const rows = parseCsv(csv.replace(/^\uFEFF/, ""));
-  const headingIndex = rows.findIndex((row) => row[0] === "Item Code");
-  if (headingIndex < 0) throw new Error("The menu CSV is missing its Item Code header.");
-  const indexes = new Map(rows[headingIndex].map((heading, index) => [heading, index]));
-  const required = ["Item Code", "Menu Category", "Item Name (POS)", "Unit Price (RM)", "Pricing Type", "Availability", "Description / Included Variants"];
-  const missing = required.filter((heading) => !indexes.has(heading));
-  if (missing.length) throw new Error(`The menu CSV is missing columns: ${missing.join(", ")}.`);
-  const items = rows.slice(headingIndex + 1)
-    .filter((row) => row.length >= required.length && row[indexes.get("Item Code")].trim())
-    .map((row) => {
-      const priceText = row[indexes.get("Unit Price (RM)")].replace(/RM\s*/i, "").replace(/,/g, "").trim();
-      const price = Number(priceText);
-      if (!Number.isFinite(price)) throw new Error(`Invalid menu price for ${row[indexes.get("Item Code")]}.`);
-      return {
-        code: row[indexes.get("Item Code")].trim(),
-        category: row[indexes.get("Menu Category")].trim(),
-        name: row[indexes.get("Item Name (POS)")].trim(),
-        price,
-        pricingType: row[indexes.get("Pricing Type")].trim(),
-        available: row[indexes.get("Availability")].trim().toLowerCase() === "available",
-        description: row[indexes.get("Description / Included Variants")].trim()
-      };
-    })
-    .filter((item) => item.available);
-  if (!items.length) throw new Error("No available menu items were found in the CSV.");
-  return items;
-}
-
 function showNotice(message, isError = false, persistent = false) {
   const notice = $("#notice");
   notice.textContent = message;
@@ -96,25 +29,6 @@ function showNotice(message, isError = false, persistent = false) {
   if (!persistent) {
     state.noticeTimer = window.setTimeout(() => { notice.hidden = true; }, 5000);
   }
-}
-
-function newOrderNumber() {
-  const date = new Date();
-  const day = `${date.getFullYear()}${String(date.getMonth() + 1).padStart(2, "0")}${String(date.getDate()).padStart(2, "0")}`;
-  const storageKey = `awana-order-sequence-${day}`;
-  const previous = Number(localStorage.getItem(storageKey) || 0);
-  if (!Number.isSafeInteger(previous) || previous < 0) throw new Error("Could not read the order number sequence from this browser.");
-  const next = previous + 1;
-  localStorage.setItem(storageKey, String(next));
-  return `ORD-${day}-${String(next).padStart(3, "0")}`;
-}
-
-function readOrders() {
-  const stored = localStorage.getItem(STORAGE_KEY);
-  if (!stored) return [];
-  const orders = JSON.parse(stored);
-  if (!Array.isArray(orders)) throw new Error("Saved order history has an unexpected format.");
-  return orders;
 }
 
 function loadDraft() {
@@ -129,7 +43,7 @@ function saveDraft() {
   try {
     const draft = {
       cart: state.cart,
-      orderNo: state.orderNo,
+      requestId: state.requestId,
       orderType: $("#order-type").value,
       customerName: $("#customer-name").value,
       customerPhone: $("#customer-phone").value,
@@ -144,13 +58,17 @@ function saveDraft() {
 }
 
 function getTotals() {
-  const subtotal = state.cart.reduce((sum, line) => sum + line.price * line.quantity, 0);
+  const subtotalCents = state.cart.reduce((sum, line) => sum + Math.round(line.price * 100) * line.quantity, 0);
   const discountPercent = Math.min(cleanNumber($("#discount").value), 100);
-  const discount = subtotal * discountPercent / 100;
-  const fee = cleanNumber($("#fee").value);
-  const total = Math.max(0, subtotal - discount + fee);
-  const paid = cleanNumber($("#amount-paid").value);
-  return { subtotal, discount, fee, total, paid, balance: Math.max(0, total - paid), change: Math.max(0, paid - total) };
+  const discountCents = Math.round(subtotalCents * discountPercent / 100);
+  const feeCents = Math.round(cleanNumber($("#fee").value) * 100);
+  const totalCents = subtotalCents - discountCents + feeCents;
+  const paidCents = Math.round(cleanNumber($("#amount-paid").value) * 100);
+  return {
+    subtotal: subtotalCents / 100, discount: discountCents / 100, fee: feeCents / 100,
+    total: totalCents / 100, paid: paidCents / 100,
+    balance: Math.max(0, totalCents - paidCents) / 100, change: Math.max(0, paidCents - totalCents) / 100
+  };
 }
 
 function renderCategories() {
@@ -196,7 +114,7 @@ function renderMenu() {
 function renderCart() {
   const quantity = state.cart.reduce((sum, item) => sum + item.quantity, 0);
   $("#cart-count").textContent = String(quantity);
-  $("#order-number").textContent = state.orderNo;
+  $("#order-number").textContent = "(number assigned at checkout)";
   $("#cart-list").innerHTML = state.cart.length ? state.cart.map((line) => `
     <div class="cart-item">
       <div class="cart-item-main">
@@ -232,7 +150,7 @@ function renderCart() {
   $("#balance-label").textContent = hasChange ? "Change due" : "Balance due";
   $("#balance").textContent = money(hasChange ? totals.change : totals.balance);
   $(".balance-row").classList.toggle("paid", totals.balance === 0 && totals.total > 0);
-  $("#complete-order").disabled = state.cart.length === 0;
+  $("#complete-order").disabled = state.cart.length === 0 || state.submitting;
   $("#payment-hint").textContent = state.cart.length ? (totals.balance > 0 ? `${money(totals.balance)} remaining to be paid.` : "Ready to complete this order.") : "Add an item to begin.";
 }
 
@@ -257,7 +175,7 @@ function renderHistory() {
         <button class="button button-quiet" type="button" data-receipt="${escapeAttribute(order.orderNo)}">Receipt</button>
       </div>
     </article>
-  `).join("") : '<div class="history-empty"><strong>No orders yet</strong>Completed orders will be saved here on this device.</div>';
+  `).join("") : '<div class="history-empty"><strong>No orders yet</strong>Completed orders will be saved on this server.</div>';
 }
 
 function openItemDialog(item, line = null) {
@@ -315,51 +233,52 @@ function saveItem(event) {
   saveDraft();
 }
 
-function completeOrder() {
-  if (!state.cart.length) return;
-  const totals = getTotals();
-  const order = {
-    orderNo: state.orderNo,
-    createdAt: new Date().toISOString(),
+async function completeOrder() {
+  if (!state.cart.length || state.submitting) return;
+  const payload = {
+    requestId: state.requestId,
     orderType: $("#order-type").value,
     customerName: $("#customer-name").value.trim(),
     customerPhone: $("#customer-phone").value.trim(),
-    items: state.cart.map((item) => ({ ...item })),
-    subtotal: totals.subtotal,
-    discountPercent: Math.min(cleanNumber($("#discount").value), 100),
-    discount: totals.discount,
-    fee: totals.fee,
-    total: totals.total,
-    paid: totals.paid,
-    balance: totals.balance,
-    change: totals.change,
-    paymentStatus: totals.balance === 0 ? "Paid" : totals.paid > 0 ? "Partially paid" : "Unpaid"
+    items: state.cart.map((item) => ({
+      code: item.code, quantity: item.quantity, notes: item.notes,
+      ...(CUSTOM_TYPES.has(item.pricingType) ? { price: item.price } : {})
+    })),
+    discountPercent: $("#discount").value,
+    fee: $("#fee").value,
+    paid: $("#amount-paid").value
   };
+  state.submitting = true;
+  $("#ordering-view").inert = true;
+  renderCart();
   try {
-    const updatedOrders = [...state.orders, order];
-    localStorage.setItem(STORAGE_KEY, JSON.stringify(updatedOrders));
-    localStorage.removeItem(DRAFT_KEY);
-    state.orders = updatedOrders;
+    const response = await fetch("orders", {
+      method: "POST",
+      headers: { "Content-Type": "application/json", "Accept": "application/json", "X-CSRF-TOKEN": $('meta[name="csrf-token"]').content },
+      body: JSON.stringify(payload)
+    });
+    const result = await response.json();
+    if (!response.ok) {
+      throw new Error(result.errors ? Object.values(result.errors).flat().join(" ") : (result.message || `Server error (${response.status}).`));
+    }
+    state.orders.push(result);
+    state.cart = [];
+    $("#customer-name").value = "";
+    $("#customer-phone").value = "";
+    $("#discount").value = "0";
+    $("#fee").value = "0";
+    $("#amount-paid").value = "0";
+    state.requestId = crypto.randomUUID();
+    saveDraft();
+    renderHistory();
+    showReceipt(result);
   } catch (error) {
     showNotice(`Order was not completed because it could not be saved: ${error.message}`, true, true);
-    return;
+  } finally {
+    state.submitting = false;
+    $("#ordering-view").inert = false;
+    renderCart();
   }
-  showReceipt(order);
-  state.cart = [];
-  $("#customer-name").value = "";
-  $("#customer-phone").value = "";
-  $("#discount").value = "0";
-  $("#fee").value = "0";
-  $("#amount-paid").value = "0";
-  try {
-    state.orderNo = newOrderNumber();
-    saveDraft();
-  } catch (error) {
-    state.orderNo = "NEW ORDER";
-    showNotice(`Order saved, but the next order number could not be generated: ${error.message}`, true, true);
-  }
-  renderCart();
-  renderHistory();
 }
 
 function showReceipt(order) {
@@ -417,7 +336,7 @@ function escapeAttribute(value) {
 
 function restoreDraft(draft) {
   state.cart = draft.cart.filter((line) => line && typeof line.name === "string" && Number.isFinite(Number(line.price)) && Number.isInteger(Number(line.quantity)));
-  state.orderNo = typeof draft.orderNo === "string" ? draft.orderNo : newOrderNumber();
+  state.requestId = typeof draft.requestId === "string" ? draft.requestId : crypto.randomUUID();
   $("#order-type").value = ["Dine-In", "Takeaway", "Delivery"].includes(draft.orderType) ? draft.orderType : "Dine-In";
   $("#customer-name").value = draft.customerName || "";
   $("#customer-phone").value = draft.customerPhone || "";
@@ -470,9 +389,16 @@ function bindEvents() {
   });
   $("#menu-search").addEventListener("input", renderMenu);
   $("#sort-menu").addEventListener("change", renderMenu);
-  $("#history-button").addEventListener("click", () => {
-    showView("history");
-    renderHistory();
+  $("#history-button").addEventListener("click", async () => {
+    try {
+      const response = await fetch("orders", { headers: { "Accept": "application/json" } });
+      if (!response.ok) throw new Error(`Server error (${response.status}).`);
+      state.orders = await response.json();
+      showView("history");
+      renderHistory();
+    } catch (error) {
+      showNotice(`Could not load order history: ${error.message}`, true);
+    }
   });
   $("#new-order-button").addEventListener("click", () => showView("ordering"));
   $("#history-list").addEventListener("click", (event) => {
@@ -488,6 +414,7 @@ function bindEvents() {
     if (!state.cart.length && !$("#customer-name").value && !$("#customer-phone").value) return;
     if (!window.confirm("Clear all items and customer details from this order?")) return;
     state.cart = [];
+    state.requestId = crypto.randomUUID();
     $("#customer-name").value = "";
     $("#customer-phone").value = "";
     $("#discount").value = "0";
@@ -517,20 +444,24 @@ function bindEvents() {
 async function initialize() {
   $("#header-date").textContent = new Date().toLocaleDateString(undefined, { weekday: "short", month: "short", day: "numeric" });
   try {
-    const response = await fetch(MENU_FILE);
-    if (!response.ok) throw new Error(`Menu CSV request failed (${response.status}).`);
-    state.menu = parseMenu(await response.text());
-    state.orders = readOrders();
+    const [menuResponse, ordersResponse] = await Promise.all([
+      fetch("menu", { headers: { "Accept": "application/json" } }),
+      fetch("orders", { headers: { "Accept": "application/json" } })
+    ]);
+    if (!menuResponse.ok) throw new Error(`Menu request failed (${menuResponse.status}).`);
+    if (!ordersResponse.ok) throw new Error(`Order history request failed (${ordersResponse.status}).`);
+    state.menu = await menuResponse.json();
+    state.orders = await ordersResponse.json();
     const draft = loadDraft();
     if (draft) restoreDraft(draft);
-    else state.orderNo = newOrderNumber();
+    else state.requestId = crypto.randomUUID();
     bindEvents();
     renderCategories();
     renderMenu();
     renderCart();
     renderHistory();
   } catch (error) {
-    showNotice(`Unable to start the ordering system: ${error.message} Check that the menu CSV is beside index.html and open this app through a local web server.`, true, true);
+    showNotice(`Unable to start the ordering system: ${error.message} Check the Laravel server and database.`, true, true);
     $("#menu-grid").innerHTML = '<div class="empty-results">Menu could not be loaded.</div>';
     $("#complete-order").disabled = true;
   }
